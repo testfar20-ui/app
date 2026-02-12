@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>دوز | بازی ساده و زیبا</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <p class="badge">🎮 بازی دونفره</p>
+        <h1>دوز</h1>
+        <p id="status" class="status">نوبت بازیکن <span class="player-x">X</span></p>
+      </header>
+
+      <section class="players" aria-label="بازیکنان">
+        <div id="playerX" class="player-card active">
+          <span class="symbol player-x">X</span>
+          <span>بازیکن X</span>
+        </div>
+        <div id="playerO" class="player-card">
+          <span class="symbol player-o">O</span>
+          <span>بازیکن O</span>
+        </div>
+      </section>
+
+      <section id="board" class="board" aria-label="صفحه بازی دوز"></section>
+
+      <button id="reset" class="reset">شروع دوباره</button>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

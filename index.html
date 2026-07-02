@@ -3,39 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>دوز | بازی ساده و زیبا</title>
+    <title>فاکتور فروش کالا و خدمات</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="app">
-      <header class="app-header">
-        <p class="badge">🎮 بازی دونفره</p>
-        <h1>دوز</h1>
-        <p id="status" class="status">نوبت بازیکن <span class="player-x">X</span></p>
-      </header>
-
-      <section class="players" aria-label="بازیکنان">
-        <div id="playerX" class="player-card active">
-          <span class="symbol player-x">X</span>
-          <span>بازیکن X</span>
-        </div>
-        <div id="playerO" class="player-card">
-          <span class="symbol player-o">O</span>
-          <span>بازیکن O</span>
-        </div>
+    <main class="invoice-shell">
+      <section class="toolbar no-print" aria-label="ابزارهای فاکتور">
+        <button class="btn btn-blue" type="button" id="printBtn">▣ چاپ</button>
+        <button class="btn btn-green" type="button" id="pdfBtn">▤ خروجی PDF</button>
+        <button class="btn btn-gray" type="button" id="resetBtn">↻ جدید</button>
       </section>
 
-      <section id="board" class="board" aria-label="صفحه بازی دوز"></section>
+      <article class="invoice" aria-label="فاکتور فروش کالا و خدمات">
+        <header class="invoice-header">
+          <div class="meta-card">
+            <label><span>شماره فاکتور:</span><input value="۱۱۸۵" /></label>
+            <label><span>تاریخ:</span><input value="۱۴۰۵/۰۴/۰۷" /></label>
+            <label><span>شماره پیگیری:</span><input value="۳۹۹۰۱۲۱۷۳۱" /></label>
+            <div class="barcode" aria-label="بارکد"></div>
+          </div>
 
-      <button id="reset" class="reset">شروع دوباره</button>
+          <div class="headline">
+            <h1>فاکتور فروش کالا و خدمات</h1>
+            <div class="ornament">⊱✥⊰</div>
+            <h2>خانه چاپ نوین کارا</h2>
+            <p>ارائه دهنده خدمات چاپ دیجیتال و افست</p>
+          </div>
+
+          <div class="brand-panel">
+            <div class="contact-lines">
+              <p><b>نشانی:</b> تهران، خ ملاصدرا، شیراز جنوبی، بن بست بهار پلاک ۶</p>
+              <p><b>تلفن:</b> ۲۱۸۸۴۳۵۰۵۵</p>
+              <p><b>کدپستی:</b> ۲۱۸۸۲۱۷۹۳۰</p>
+              <p><b>شناسه ملی:</b> ۱۴۰۰۱۲۳۴۵۶۷</p>
+              <p><b>شماره ثبت:</b> ۴۵۶۷۸۹</p>
+            </div>
+            <div class="logo-box">
+              <div class="roof"></div>
+              <div class="logo-bars"><span></span><span></span><span></span><span></span></div>
+              <strong>خانه چاپ</strong>
+              <b>نوین کارا</b>
+            </div>
+          </div>
+        </header>
+
+        <section class="info-grid">
+          <div class="box payment-box">
+            <h3>شرایط پرداخت</h3>
+            <div class="checks"><span>نحوه پرداخت:</span><label>نقدی <input type="checkbox" checked /></label><label>غیر نقدی <input type="checkbox" /></label></div>
+            <div class="small-fields"><label>تاریخ سررسید:<input /></label><label>شماره تماس خریدار:<input value="۰۹۱۲ ۱۲۳ ۴۵۶۷" /></label></div>
+          </div>
+          <div class="box buyer-box">
+            <h3>اطلاعات خریدار</h3>
+            <div class="buyer-fields">
+              <label>کد ملی / شماره ثبت:<input value="پتروشیمی مروارید" /></label>
+              <label>کدپستی:<input value="۱۹۹۱۵۶۷۸۹" /></label>
+              <label>نشانی:<input value="تهران، خیابان ولیعصر، پلاک ۸۵۶، واحد ۳" /></label>
+              <label>تلفن:<input value="۰۲۱-۱۲۳۴۵۶۷۸" /></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-wrap">
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th>ردیف</th><th>کد کالا</th><th>شرح کالا یا خدمات</th><th>تعداد / مقدار</th><th>واحد</th><th>مبلغ واحد (ریال)</th><th>مبلغ کل (ریال)</th><th>مبلغ تخفیف (ریال)</th><th>مبلغ پس از تخفیف (ریال)</th><th>مالیات (ریال)</th><th>عوارض (ریال)</th><th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+            <tfoot>
+              <tr class="add-row"><td colspan="12"><button type="button" id="addRow">＋ افزودن ردیف جدید</button></td></tr>
+              <tr class="sum-row"><td colspan="3">جمع کل</td><td>۷,۵۰۰</td><td colspan="2"></td><td>۳,۳۱۰,۰۰۰,۰۰۰</td><td>۷۰,۰۰۰,۰۰۰</td><td>۳,۲۴۰,۰۰۰,۰۰۰</td><td>۳۲۴,۰۰۰,۰۰۰</td><td>۰</td><td>۰</td></tr>
+            </tfoot>
+          </table>
+        </section>
+
+        <section class="bottom-grid">
+          <div class="box terms"><h3>شرایط و نحوه فروش:</h3><p>✔ هزینه طراحی در صورت توافق جداگانه محاسبه می‌شود.</p><p>✔ مسئولیت کنترل نهایی فایل از جانب مشتری می‌باشد.</p><p>✔ پس از تایید فایل، امکان تغییر در فایل وجود ندارد.</p><p>✔ مدت زمان تحویل سفارشات ۳ تا ۵ روز کاری می‌باشد.</p><h3>توضیحات:</h3><div class="dash-line"></div><div class="dash-line"></div></div>
+          <div class="box words">سه میلیارد و چهارصد و نود و چهار میلیون ریال</div>
+          <div class="box totals"><table><tr><td>جمع کل (ریال)</td><td>۳,۳۱۰,۰۰۰,۰۰۰</td></tr><tr><td>مالیات (۱۰٪)</td><td>۳۲۴,۰۰۰,۰۰۰</td></tr><tr><td>عوارض</td><td>۰</td></tr><tr><th>جمع مبلغ کل بعلاوه مالیات و عوارض</th><th>۳,۶۳۴,۰۰۰,۰۰۰</th></tr><tr><td>تخفیف</td><td>۷۰,۰۰۰,۰۰۰</td></tr><tr class="payable"><td>مبلغ قابل پرداخت (ریال)</td><td>۳,۵۶۴,۰۰۰,۰۰۰</td></tr></table></div>
+          <div class="box bank"><h3>اطلاعات حساب جهت واریز</h3><table><tr><td>نام صاحب حساب:</td><td>محسن خضاری</td></tr><tr><td>نام بانک:</td><td>رسالت</td></tr><tr><td>شماره شبا:</td><td>IR۳۵۰۷۰۰۰۱۰۰۰۱۱۲۳۰۰۴۴۴۶۰۰۱</td></tr></table></div>
+        </section>
+
+        <footer class="signatures">
+          <div class="signature">مهر و امضای خریدار<span></span>♙</div>
+          <div class="seller-stamp"><div class="mini-logo">▥</div><b>خانه چاپ نوین کارا</b><small>شماره ثبت: ۴۵۶۷۸۹<br />شناسه ملی: ۱۴۰۰۱۲۳۴۵۶۷</small></div>
+          <div class="signature">مهر و امضای فروشنده<span></span>♙</div>
+        </footer>
+      </article>
     </main>
-
     <script src="script.js"></script>
   </body>
 </html>

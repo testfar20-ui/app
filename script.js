@@ -1,103 +1,44 @@
-const boardElement = document.getElementById('board');
-const statusElement = document.getElementById('status');
-const resetButton = document.getElementById('reset');
-const playerXCard = document.getElementById('playerX');
-const playerOCard = document.getElementById('playerO');
-
-const winPatterns = [
-  [0, 1, 2],
-  [3, 4, 5],
-  [6, 7, 8],
-  [0, 3, 6],
-  [1, 4, 7],
-  [2, 5, 8],
-  [0, 4, 8],
-  [2, 4, 6],
+const rows = [
+  ['۱', '۱۰۰۱', 'چاپ کارت ویزیت\nلمینت مات دورو', '۴۰۰۰', 'عدد', '۲۸۰,۰۰۰', '۱,۱۲۰,۰۰۰,۰۰۰', '۰', '۱,۱۲۰,۰۰۰,۰۰۰', '۱۱۲,۰۰۰', '۰'],
+  ['۲', '۲۰۰۱', 'چاپ تراکت A5\n۱۳۵ گرم - دورو ۴ رنگ', '۲۰۰۰', 'عدد', '۳۲۰,۰۰۰', '۶۴۰,۰۰۰,۰۰۰', '۲۰,۰۰۰,۰۰۰', '۶۲۰,۰۰۰,۰۰۰', '۶۲,۰۰۰', '۰'],
+  ['۳', '۳۰۰۱', 'چاپ بروشور A4\nکاغذ گلاسه ۱۵۰ گرم', '۵۰۰', 'عدد', '۲,۸۵۰,۰۰۰', '۱,۴۰۰,۰۰۰,۰۰۰', '۵۰,۰۰۰,۰۰۰', '۱,۳۵۰,۰۰۰,۰۰۰', '۱,۳۵۰,۰۰۰', '۰'],
+  ['۴', '۴۰۰۱', 'سلفون مات دورو', '۱۰۰۰', 'عدد', '۱۵۰,۰۰۰', '۱۵۰,۰۰۰,۰۰۰', '۰', '۱۵۰,۰۰۰,۰۰۰', '۱۵۰,۰۰۰', '۰'],
 ];
 
-let board = Array(9).fill('');
-let currentPlayer = 'X';
-let gameOver = false;
-let winningLine = [];
+const body = document.getElementById('itemsBody');
+const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
 
-function updateActivePlayerCard() {
-  playerXCard.classList.toggle('active', currentPlayer === 'X' && !gameOver);
-  playerOCard.classList.toggle('active', currentPlayer === 'O' && !gameOver);
+function toPersianDigits(number) {
+  return String(number).replace(/\d/g, (digit) => persianDigits[digit]);
 }
 
-function renderBoard() {
-  boardElement.innerHTML = '';
+function makeRow(data, index) {
+  const tr = document.createElement('tr');
+  const cells = [
+    data[0] || toPersianDigits(index + 1), data[1] || '', data[2] || '', data[3] || '', data[4] || 'عدد', data[5] || '', data[6] || '', data[7] || '', data[8] || '', data[9] || '', data[10] || '۰',
+  ];
 
-  board.forEach((value, index) => {
-    const cell = document.createElement('button');
-    cell.className = 'cell';
-    cell.type = 'button';
-    cell.textContent = value;
+  tr.innerHTML = cells.map((value, cellIndex) => {
+    if (cellIndex === 2) return `<td class="desc">${value.replace(/\n/g, '<br>')}</td>`;
+    if (cellIndex === 4) return `<td><select><option selected>${value}</option><option>کیلوگرم</option><option>متر</option></select></td>`;
+    return `<td><input value="${value}" /></td>`;
+  }).join('') + '<td><div class="ops"><button class="icon-btn delete" type="button" title="حذف">♲</button><button class="icon-btn" type="button" title="جابه‌جایی">≡</button></div></td>';
 
-    if (value === 'X') cell.classList.add('x');
-    if (value === 'O') cell.classList.add('o');
-    if (winningLine.includes(index)) cell.classList.add('win');
-
-    if (value || gameOver) {
-      cell.disabled = true;
-    }
-
-    cell.addEventListener('click', () => handleMove(index));
-    boardElement.appendChild(cell);
-  });
+  tr.querySelector('.delete').addEventListener('click', () => tr.remove());
+  return tr;
 }
 
-function checkWinner() {
-  for (const line of winPatterns) {
-    const [a, b, c] = line;
-    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-      return { winner: board[a], line };
-    }
-  }
-
-  return null;
+function renderRows() {
+  body.innerHTML = '';
+  rows.forEach((row, index) => body.appendChild(makeRow(row, index)));
 }
 
-function handleMove(index) {
-  if (board[index] || gameOver) return;
+document.getElementById('addRow').addEventListener('click', () => {
+  body.appendChild(makeRow(['', '', 'شرح خدمت جدید', '', 'عدد', '', '', '', '', '', ''], body.children.length));
+});
 
-  board[index] = currentPlayer;
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+document.getElementById('pdfBtn').addEventListener('click', () => window.print());
+document.getElementById('resetBtn').addEventListener('click', () => window.location.reload());
 
-  const result = checkWinner();
-  if (result) {
-    const { winner, line } = result;
-    winningLine = line;
-    statusElement.innerHTML = `🎉 بازیکن <span class="player-${winner.toLowerCase()}">${winner}</span> برنده شد`;
-    gameOver = true;
-    updateActivePlayerCard();
-    renderBoard();
-    return;
-  }
-
-  if (board.every((cell) => cell)) {
-    statusElement.textContent = '🤝 بازی مساوی شد';
-    gameOver = true;
-    updateActivePlayerCard();
-    renderBoard();
-    return;
-  }
-
-  currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-  statusElement.innerHTML = `نوبت بازیکن <span class="player-${currentPlayer.toLowerCase()}">${currentPlayer}</span>`;
-  updateActivePlayerCard();
-  renderBoard();
-}
-
-function resetGame() {
-  board = Array(9).fill('');
-  currentPlayer = 'X';
-  gameOver = false;
-  winningLine = [];
-  statusElement.innerHTML = 'نوبت بازیکن <span class="player-x">X</span>';
-  updateActivePlayerCard();
-  renderBoard();
-}
-
-resetButton.addEventListener('click', resetGame);
-
-resetGame();
+renderRows();
